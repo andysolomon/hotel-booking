@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Rung 8: a guest review of a property. AP write — eventually consistent, low contention, just an insert. Contrast with Payment (CP/idempotent).</description>
+    <enableActivities>false</enableActivities>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <label>Review</label>
+    <pluralLabel>Reviews</pluralLabel>
+    <nameField>
+        <displayFormat>REV-{00000}</displayFormat>
+        <label>Review Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <!-- Reviews are public to read (AP). -->
+    <sharingModel>Read</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>

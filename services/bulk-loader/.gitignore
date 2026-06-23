@@ -1,0 +1,6 @@
+target/
+*.class
+.env
+.env.local
+*.pk8
+*.key

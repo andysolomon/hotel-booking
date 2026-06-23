@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Rung 6: denormalized SEARCH read-model — one row per room, fed from Property/Room. Search queries this (AP read path), never the transactional objects. Availability comes from child Booked_Range__c.</description>
+    <enableActivities>false</enableActivities>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <label>Listing</label>
+    <pluralLabel>Listings</pluralLabel>
+    <nameField>
+        <label>Listing Name</label>
+        <type>Text</type>
+    </nameField>
+    <!-- Public Read: the catalog is browseable by everyone (the AP search corner). -->
+    <sharingModel>Read</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>

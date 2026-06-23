@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Listing__c</fullName>
+    <description>The read-model listing this booked range belongs to.</description>
+    <label>Listing</label>
+    <referenceTo>Listing__c</referenceTo>
+    <relationshipLabel>Booked Ranges</relationshipLabel>
+    <relationshipName>BookedRanges</relationshipName>
+    <deleteConstraint>Cascade</deleteConstraint>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>A guest's booking of a specific Room for a date range. Rung 2: created with NO concurrency control (sets up the rung-3 double-booking race).</description>
+    <enableActivities>true</enableActivities>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <label>Reservation</label>
+    <pluralLabel>Reservations</pluralLabel>
+    <nameField>
+        <displayFormat>RES-{00000}</displayFormat>
+        <label>Reservation Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <!-- Rung 5 authZ: Private OWD — a guest sees only reservations they own.
+         The owner = the booking guest, so platform sharing (not a trusted WHERE
+         clause) enforces isolation. Hosts get access to their properties'
+         reservations via a separate sharing grant. -->
+    <sharingModel>Private</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>

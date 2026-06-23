@@ -1,0 +1,69 @@
+HOTEL-BOOKING — COMPONENT / DEPLOYMENT DIAGRAM (reference for Excalidraw)
+========================================================================
+
+LEGEND (put this in the corner of the canvas)
+  [AP]    availability/search — stale OK, served from cache
+  [CP]    booking commit — refuse rather than double-book
+  [IDEMP] payment — exactly-once under retry
+  [RYW]   read-your-writes — my-trips reflects what I just booked
+  [BATCH] non-transactional bulk load
+  ──▶     request / data flow        ⇢ async sync (CDC / events / batch)
+
+
+                         ┌───────────────┐        ┌───────────────┐
+                         │     GUEST     │        │     HOST      │
+                         │ search · book │        │ manage listings│
+                         │ my-trips · pay│        │  rooms · rates │
+                         └──────┬────────┘        └───────┬───────┘
+                                │                         │
+                                ▼                         ▼
+              ┌───────────────────────────────────────────────────┐
+              │     React + TypeScript  (@salesforce/sdk-data)     │
+              │     hosted INSIDE Salesforce as a uiBundle         │
+              │     WHY: interactive CRUD over GraphQL/UI API;     │
+              │          auth automatic via platform session      │
+              └───┬─────────────────┬─────────────────────┬───────┘
+                  │                 │                     │
+       search [AP]│      detail/    │ booking commit [CP] │ pay [IDEMP]
+                  │      writes      │  (Apex REST)        │ (callout)
+                  ▼                 ▼                     │
+        ┌──────────────────┐  ┌───────────────────────────────────┐ │
+        │ SEARCH READ-MODEL│  │          SALESFORCE (org)         │ │
+        │   / CACHE        │  │                                   │ │
+        │ WHY: NFR-3 — SF  │◀─┼── ⇢ denormalize (CDC/events/batch)│ │
+        │ can't serve      │  │  Property · Room · Availability   │ │
+        │ ~1,040 peak read │  │  Reservation (overlap = truth)    │ │
+        │ QPS directly     │  │  Payment · Review                 │ │
+        │ [AP, ~1040 QPS]  │  │                                   │ │
+        └──────────────────┘  │  ┌─────────────────────────────┐  │ │
+                              │  │ Apex booking commit  [CP]   │  │ │
+                              │  │ SELECT … FOR UPDATE +       │  │ │
+                              │  │ half-open overlap exclusion:│  │ │
+                              │  │  reject if  in < ex.out     │  │ │
+                              │  │         AND out > ex.in      │  │ │
+                              │  └─────────────────────────────┘  │ │
+                              └───┬───────────────────────────┬───┘ │
+                                  ▲                           │     │
+              Bulk API 2.0 [BATCH]│                 callout   │     │
+              JWT bearer          │                 [IDEMP]   ▼     ▼
+                                  │                  ┌──────────────────────┐
+        ┌─────────────────────────┴───────┐         │   VERCEL mock SaaS   │
+        │   Java Spring Boot LOADER        │         │  payment gateway     │
+        │   on Railway / Render            │         │  (+ optional OTA     │
+        │   submit job → poll → done       │         │   supplier feed)     │
+        │   WHY: Bulk API 2.0 is out of    │         │  WHY: idempotency +  │
+        │   SDK scope + long-poll job      │         │  integration drills  │
+        │   Vercel can't host              │         │  [IDEMP]             │
+        │   [BATCH]                        │         └──────────────────────┘
+        └──────────────────────────────────┘
+
+
+SELF-TEST (the diagram is good if you can answer all of these):
+  • Point at GUEST──▶React "search":        why [AP]?  (stale availability is fine; commit re-checks)
+  • Point at React──▶Apex "booking commit": why [CP]?  (two overlapping bookings on one room → one wins)
+  • Point at SF ⇢ Search cache:             why async? (search must not depend on SF for read scale)
+  • Point at Spring Boot──▶SF:              why [BATCH]? (bulk import, non-transactional, idempotent re-run)
+  • Point at pay arrow:                     why [IDEMP]? (retry must not double-charge)
+
+BOX-COUNT CHECK: 5 system boxes (React-in-SF, Search cache, SF org, Spring Boot, Vercel mock)
+                 + 2 actors (Guest, Host). Every box has a WHY line above.

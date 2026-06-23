@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RemoteSiteSetting xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Rung 8: allowlist the Vercel mock payments gateway for the Apex callout. (A Named Credential is the production-preferred pattern — it abstracts the endpoint + auth; a Remote Site Setting is the minimal allowlist for a public endpoint.)</description>
+    <disableProtocolSecurity>false</disableProtocolSecurity>
+    <isActive>true</isActive>
+    <url>https://payments-mock.vercel.app</url>
+</RemoteSiteSetting>

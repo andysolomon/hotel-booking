@@ -1,0 +1,6 @@
+{
+  "name": "hotel-payments-mock",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rung 8 mock payments gateway (Vercel function) with Idempotency-Key support."
+}

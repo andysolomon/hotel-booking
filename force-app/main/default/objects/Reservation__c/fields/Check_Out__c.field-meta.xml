@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_Out__c</fullName>
+    <description>Check-out date (exclusive). Overlap rule: in &lt; existing.out AND out &gt; existing.in.</description>
+    <label>Check Out</label>
+    <required>true</required>
+    <type>Date</type>
+</CustomField>

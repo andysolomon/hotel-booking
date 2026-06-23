@@ -1,0 +1,24 @@
+{
+  "packageDirectories": [
+    {
+      "versionName": "ver 0.1",
+      "versionNumber": "0.1.0.NEXT",
+      "path": "force-app",
+      "default": true,
+      "package": "hotel-booking",
+      "versionDescription": ""
+    },
+    {
+      "path": "unpackaged",
+      "default": false
+    }
+  ],
+  "name": "hotel-booking",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "66.0",
+  "packageAliases": {
+    "hotel-booking": "0HogK00000038yjSAA",
+    "hotel-booking@0.1.0-1": "04tgK000000DvjdQAC"
+  }
+}

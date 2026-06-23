@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Idempotency_Key__c</fullName>
+    <description>Client-supplied key making the charge exactly-once. UNIQUE — a retried request with the same key cannot create a second payment (the DB constraint is the durable idempotency guarantee).</description>
+    <externalId>true</externalId>
+    <label>Idempotency Key</label>
+    <length>64</length>
+    <required>true</required>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

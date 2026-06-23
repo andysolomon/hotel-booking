@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtlClntAppGlobalOauthSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <callbackUrl>http://localhost:1717/OauthRedirect</callbackUrl>
+    <certificate>MIIDVzCCAj+gAwIBAgIUc95yF6IDeyNGjrrL0UV33crcdyAwDQYJKoZIhvcNAQEL
+BQAwOzEYMBYGA1UEAwwPSG90ZWxCdWxrSW5nZXN0MRIwEAYDVQQKDAlhcmNub2xv
+Z3kxCzAJBgNVBAYTAlVTMB4XDTI2MDYyMjE1NTYwMloXDTI4MDYyMTE1NTYwMlow
+OzEYMBYGA1UEAwwPSG90ZWxCdWxrSW5nZXN0MRIwEAYDVQQKDAlhcmNub2xvZ3kx
+CzAJBgNVBAYTAlVTMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwOkK
+lCgeOJn1ZCC/0lmg6NFE17MJiK3AyMhonvbqQzaDSLsAiIzevcHI8Dm3AmmbR4+I
+E1CkWjJUZJJs/bsOrXh3FEO+CtZGIX1ePhsOruhtdTL4dUMjetbS0/dl989K0ELL
+3GVd+xSu6j2CX53F150W2Z0jSp3YCs+gmVVrpXeibxqIG3JvHZDzt6vaEDy8Rvct
+3dVqhPACQWx0d1YQS3FL0WwuVhNqLFklYTmOWjqZL05Sd6RZ2cgICTYq3FkHC08R
+pjayuOPwjTPg+P70i/bY5n26Q0HoQEmrqKXGhW1dUXdKk5FwpsyUQqt2rHEOYjAp
+Tr0uPI5jXAnEcVrpEQIDAQABo1MwUTAdBgNVHQ4EFgQUXewugVxJ9BvPC5jv4XiY
+Gl8bGT4wHwYDVR0jBBgwFoAUXewugVxJ9BvPC5jv4XiYGl8bGT4wDwYDVR0TAQH/
+BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAHU0WV1c1U8MEQxJWVtuvB+pXHXG4
+xP3ce/qMD0CJblhrqdx28G/EbQnQuBrrV2oCpn6HIOh4ShnHkjuR23/wxXTDT8BT
+qPnhobPDgDWGe6K6W4e6MPfxOZRAnMYejtlvhleaDc1Mga25q13GeBzl9XbdRufy
+7IBY1tySSHfG0RClXQqhp4mgWaPyEljxv2CsU4OPNy/Lla2LWipbv3uB/7nzWgEC
+kPfNSEhDnagFxVkr4tzatl9tSshOpHvxXGMItvsCk6vrFm7SxLMn1ocgHL9Anxhd
+fxk8tJi9CV7gAO3UZ6DWsseWHymZOXL6iND5EEqK/7F+YtPzeIhXSt6Aew==</certificate>
+    <consumerKey>3MVG9Ad63aSBaPERSh3jSC49r0wIdBt2c1K4Z6xiJSRmV7OYpsJHrIQuP8iS6PyjmdBiJpxH.miPoZauztStJ</consumerKey>
+    <externalClientApplication>Hotel_Bulk_Ingest</externalClientApplication>
+    <isClientCredentialsFlowEnabled>false</isClientCredentialsFlowEnabled>
+    <isCodeCredFlowEnabled>false</isCodeCredFlowEnabled>
+    <isCodeCredPostOnly>false</isCodeCredPostOnly>
+    <isConsumerSecretOptional>false</isConsumerSecretOptional>
+    <isDeviceFlowEnabled>false</isDeviceFlowEnabled>
+    <isEnforceRefreshTokenTTL>false</isEnforceRefreshTokenTTL>
+    <isIntrospectAllTokens>false</isIntrospectAllTokens>
+    <isNamedUserJwtEnabled>true</isNamedUserJwtEnabled>
+    <isPkceRequired>true</isPkceRequired>
+    <isRefreshTokenRotationEnabled>false</isRefreshTokenRotationEnabled>
+    <isSecretRequiredForRefreshToken>true</isSecretRequiredForRefreshToken>
+    <isSecretRequiredForTokenExchange>true</isSecretRequiredForTokenExchange>
+    <isTokenExchangeEnabled>false</isTokenExchangeEnabled>
+    <label>Hotel_Bulk_Ingest_glbloauth</label>
+    <shouldRotateConsumerKey>false</shouldRotateConsumerKey>
+    <shouldRotateConsumerSecret>false</shouldRotateConsumerSecret>
+</ExtlClntAppGlobalOauthSettings>

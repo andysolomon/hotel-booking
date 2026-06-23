@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtlClntAppOauthSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <commaSeparatedOauthScopes>Api, RefreshToken</commaSeparatedOauthScopes>
+    <externalClientApplication>Hotel_Bulk_Ingest</externalClientApplication>
+    <isFirstPartyAppEnabled>false</isFirstPartyAppEnabled>
+    <label>Hotel_Bulk_Ingest_oauth</label>
+    <oauthLink>00DAw00000F08Y1:888Aw000000I2OL</oauthLink>
+</ExtlClntAppOauthSettings>

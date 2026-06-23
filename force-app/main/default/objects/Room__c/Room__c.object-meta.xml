@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>A bookable room within a Property. Reservations lock a specific Room (individual-room + date-overlap model).</description>
+    <enableActivities>true</enableActivities>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <label>Room</label>
+    <pluralLabel>Rooms</pluralLabel>
+    <nameField>
+        <label>Room Name</label>
+        <type>Text</type>
+    </nameField>
+    <!-- Rung 5 authZ: Public Read — rooms are browsable like their parent property
+         (lookup, not master-detail, so it can't be ControlledByParent). -->
+    <sharingModel>Read</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>

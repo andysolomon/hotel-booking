@@ -1,0 +1,15 @@
+server:
+  port: ${PORT:8080}   # Railway/Render inject PORT
+
+salesforce:
+  client-id: ${SF_CLIENT_ID:}
+  username: ${SF_USERNAME:}
+  login-url: ${SF_LOGIN_URL:https://login.salesforce.com}
+  private-key: ${SF_PRIVATE_KEY:}     # PKCS#8 PEM; \n escapes are normalized in code
+  api-version: ${SF_API_VERSION:v66.0}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
